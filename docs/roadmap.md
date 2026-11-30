@@ -1,5 +1,9 @@
 # Roadmap de catalunya-omap
 
+> **Les tasques ja no viuen aquí (30/11/2026).** Totes les tasques de Catalunya Medieval són al
+> [roadmap únic](https://github.com/eballo/catalunyamedieval/blob/main/docs/roadmap/roadmap.md). Les pendents d'aquest repo són a l'**Epic 36**; una tasca nova també hi va. Aquest fitxer
+> es queda amb el context i el disseny.
+
 ## 1. Deploy automàtic de la demo a cada release
 
 **Objectiu:** que en fer release es publiqui sola la versió nova a la demo, i que la demo només tingui la darrera. Menys versions velles penjades vol dir menys problemes de versions i de vulnerabilitats.
