@@ -1,3 +1,9 @@
+## [2.38.0] - 2026-12-02
+
+### Changed
+- Docs: point the roadmap to the single Catalunya Medieval roadmap [skip ci] (#64)
+- Bump http-proxy-middleware from 4.2.0 to 4.2.2 (#65)
+
 ## [2.37.0] - 2026-11-02
 
 ### Changed
