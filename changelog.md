@@ -1,3 +1,8 @@
+## [2.41.0] - 2026-12-05
+
+### Changed
+- Update Jest to 30.5 and clear npm audit alerts (#68)
+
 ## [2.40.0] - 2026-12-05
 
 ### Changed
