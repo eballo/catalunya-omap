@@ -1,3 +1,8 @@
+## [2.42.1] - 2026-12-20
+
+### Changed
+- fix: delete marker images that are never drawn (#70)
+
 ## [2.42.0] - 2026-12-20
 
 ### Changed
