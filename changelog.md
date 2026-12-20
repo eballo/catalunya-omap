@@ -1,3 +1,8 @@
+## [2.42.0] - 2026-12-20
+
+### Changed
+- chore: stop loading unused jQuery and Bootstrap in the demo page (#69)
+
 ## [2.41.0] - 2026-12-05
 
 ### Changed
