@@ -1,3 +1,8 @@
+## [2.43.0] - 2026-12-21
+
+### Changed
+- Add test-all script for the pre-push hook (#71)
+
 ## [2.42.1] - 2026-12-20
 
 ### Changed
