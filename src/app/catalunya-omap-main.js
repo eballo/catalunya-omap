@@ -40,7 +40,10 @@ async function initMapApplication() {
     }
 }
 document.addEventListener('DOMContentLoaded', async () => {
-    await initMapApplication()
+    // A page may load the bundle for its mapping library alone, with no map of ours to draw.
+    if (document.getElementById('omap')) {
+        await initMapApplication()
+    }
 
     // --- Search List -----
     const input = document.querySelector('#search-list');

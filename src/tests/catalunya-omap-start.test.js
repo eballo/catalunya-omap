@@ -27,6 +27,7 @@ jest.mock('../app/catalunya-omap-extra', () => ({
 }));
 
 import initMapApplication from '../app/catalunya-omap-main';
+import MonumentBuilder from '../app/catalunya-omap-monument';
 
 describe('the page around the map', () => {
     beforeEach(() => {
@@ -68,5 +69,26 @@ describe('the page around the map', () => {
         Object.defineProperty(document, 'fullScreen', { value: false, configurable: true });
         document.dispatchEvent(new Event('fullscreenchange'));
         expect(list.style.display).not.toBe('none');
+    });
+});
+
+describe('the start when the page is ready', () => {
+    const ready = async () => {
+        document.dispatchEvent(new Event('DOMContentLoaded'));
+        await Promise.resolve();
+    };
+
+    beforeEach(() => MonumentBuilder.mockClear());
+
+    test('draws the map when the page has one', async () => {
+        document.body.innerHTML = '<div id="omap"></div>';
+        await ready();
+        expect(MonumentBuilder).toHaveBeenCalledWith('omap');
+    });
+
+    test('does nothing on a page with no map', async () => {
+        document.body.innerHTML = '<div id="passport-map"></div>';
+        await ready();
+        expect(MonumentBuilder).not.toHaveBeenCalled();
     });
 });
