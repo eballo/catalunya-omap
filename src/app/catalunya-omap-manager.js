@@ -58,7 +58,10 @@ export default class MapManager {
 
     async initMap() {
         const element = document.getElementById(this.mapId);
-        this.map = L.map(element).setView([CATALUNYA_POSITION.lat, CATALUNYA_POSITION.lng], 8);
+        // Leaflet's own zoom control and attribution link carry English tooltips.
+        this.map = L.map(element, { zoomControl: false }).setView([CATALUNYA_POSITION.lat, CATALUNYA_POSITION.lng], 8);
+        L.control.zoom({ zoomInTitle: 'Apropa', zoomOutTitle: 'Allunya' }).addTo(this.map);
+        this.map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
         // OSM's tile usage policy requires crediting its contributors.
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">col·laboradors d\'OpenStreetMap</a> · &copy; Catalunya Medieval'
@@ -184,6 +187,7 @@ export default class MapManager {
                 iconSize: [18, 18],
                 iconAnchor: [-2, 20]
             }),
+            alt: '',
             interactive: false,
             keyboard: false,
             zIndexOffset: 1000
@@ -316,6 +320,8 @@ export default class MapManager {
         const icon = location.icon ? L.icon({ iconUrl: location.icon, iconSize: [32, 32] }) : undefined;
         const marker = L.marker([location.lat, location.lng], {
             title: location.title,
+            // Without it Leaflet names every marker image «Marker».
+            alt: location.title,
             icon: icon
         });
         marker.category = location.category;
