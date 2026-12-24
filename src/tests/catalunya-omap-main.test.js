@@ -27,6 +27,7 @@ jest.mock('leaflet', () => {
         addLayer: jest.fn(),
         removeLayer: jest.fn(),
         invalidateSize: jest.fn(),
+        attributionControl: { setPrefix: jest.fn() },
         setZoom: jest.fn(),
         on: jest.fn(),
         createPane: jest.fn(() => ({})),
@@ -63,7 +64,7 @@ jest.mock('leaflet', () => {
         marker: jest.fn(() => mockMarker),
         icon: jest.fn(() => ({})),
         tileLayer: jest.fn(() => ({ addTo: jest.fn() })),
-        control: jest.fn(() => mockControl),
+        control: Object.assign(jest.fn(() => mockControl), { zoom: jest.fn(() => ({ addTo: jest.fn() })) }),
         DomUtil: mockDomUtil,
         markerClusterGroup: jest.fn(() => ({
             addLayer: jest.fn(),

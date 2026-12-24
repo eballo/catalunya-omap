@@ -54,7 +54,7 @@ jest.mock('leaflet', () => {
         divIcon: jest.fn().mockImplementation(function (o) { return { className: o.className }; }),
         circleMarker: jest.fn(),
         circle:       jest.fn(),
-        control: jest.fn().mockImplementation(makeControl),
+        control: Object.assign(jest.fn().mockImplementation(makeControl), { zoom: jest.fn().mockImplementation(makeControl) }),
         DomUtil: {
             setPosition: jest.fn(),
             create: jest.fn().mockImplementation(function (tag, cls) {
@@ -100,6 +100,7 @@ beforeEach(function () {
         addLayer:       jest.fn(),
         removeLayer:    jest.fn(),
         invalidateSize: jest.fn(),
+        attributionControl: { setPrefix: jest.fn() },
         fitBounds:      jest.fn(),
         getSize:        jest.fn().mockReturnValue({ x: 800, y: 600 }),
         getContainer:   jest.fn().mockReturnValue({ requestFullscreen: jest.fn() }),
@@ -226,6 +227,17 @@ describe('MapManager - createMarker()', () => {
         await mm.initMap();
         const marker = mm.createMarker({ lat: 41.3, lng: 2.1, title: 'T', icon: 'i.png', category: 'castell', visible: true });
         expect(mockClusterer.addLayer).toHaveBeenCalledWith(marker);
+    });
+
+    it('labels the Leaflet controls and markers in Catalan', async () => {
+        const L = require('leaflet');
+        const mm = buildManager();
+        await mm.initMap();
+        mm.createMarker({ lat: 41, lng: 2, title: 'Castell', category: 'castell', visible: true });
+
+        expect(L.control.zoom).toHaveBeenCalledWith({ zoomInTitle: 'Apropa', zoomOutTitle: 'Allunya' });
+        expect(mockMap.attributionControl.setPrefix).toHaveBeenCalledWith(expect.not.stringContaining('title='));
+        expect(L.marker).toHaveBeenLastCalledWith([41, 2], expect.objectContaining({ alt: 'Castell' }));
     });
 
     it('calls marker.addTo(map) when cluster is disabled', async () => {
