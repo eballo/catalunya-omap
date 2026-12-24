@@ -1,3 +1,8 @@
+## [2.43.2] - 2026-12-24
+
+### Changed
+- Start the map only on a page that has one (#73)
+
 ## [2.43.1] - 2026-12-24
 
 ### Changed
