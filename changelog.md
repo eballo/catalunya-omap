@@ -1,3 +1,8 @@
+## [2.43.1] - 2026-12-24
+
+### Changed
+- Label the map controls and markers in Catalan (#72)
+
 ## [2.43.0] - 2026-12-21
 
 ### Changed
