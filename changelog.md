@@ -1,3 +1,8 @@
+## [2.45.1] - 2026-12-31
+
+### Changed
+- Bump glob override to 15 to fix security alerts (#77)
+
 ## [2.45.0] - 2026-12-31
 
 ### Changed
